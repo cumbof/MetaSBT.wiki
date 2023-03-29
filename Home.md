@@ -13,6 +13,6 @@ This is the content of the wiki:
   - [`profile`: characterizing genomes and metagenome-assembled genomes](https://github.com/cumbof/MetaSBT/wiki/Available-features#3-profile-characterizing-genomes-and-metagenome-assembled-genomes)
   - [`update`: updating the database](https://github.com/cumbof/MetaSBT/wiki/Available-features#4-update-updating-the-database)
   - [`report`: building the database snapshot report](https://github.com/cumbof/MetaSBT/wiki/Available-features#5-report-building-the-database-snapshot-report)
-- [Installing public pre-built databases](https://github.com/cumbof/MetaSBT#installing-public-pre-built-databases)
+- [Installing public pre-built databases](https://github.com/cumbof/MetaSBT/wiki/Installing-public-pre-built-databases)
 - [Unlocking quantitative profiling of unknown species with `kraken2`](https://github.com/cumbof/MetaSBT#unlocking-quantitative-profiling-of-unknown-species-with-kraken2)
 - [Integrating `MetaSBT` in `Galaxy`](https://github.com/cumbof/MetaSBT#integrating-metasbt-in-galaxy)
