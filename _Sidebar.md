@@ -1,3 +1,4 @@
+- [Home](https://github.com/cumbof/MetaSBT/wiki)
 - [Getting started](https://github.com/cumbof/MetaSBT#getting-started)
   - [Installing `MetaSBT`](https://github.com/cumbof/MetaSBT#installing-metasbt)
   - [Dependencies](https://github.com/cumbof/MetaSBT#dependencies)
