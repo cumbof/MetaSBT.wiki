@@ -2,7 +2,7 @@ Welcome to the MetaSBT wiki!
 
 MetaSBT is a scalable framework for automatically indexing microbial genomes and accurately characterizing metagenome-assembled genomes with Sequence Bloom Trees.
 
-## Contents
+This is the content of the wiki:
 
 - [Getting started](https://github.com/cumbof/MetaSBT#getting-started)
   - [Installing `MetaSBT`](https://github.com/cumbof/MetaSBT#installing-metasbt)
