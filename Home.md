@@ -15,4 +15,4 @@ This is the content of the wiki:
   - [`report`: building the database snapshot report](https://github.com/cumbof/MetaSBT/wiki/Available-features#5-report-building-the-database-snapshot-report)
 - [Installing public pre-built databases](https://github.com/cumbof/MetaSBT/wiki/Installing-public-pre-built-databases)
 - [Unlocking quantitative profiling of unknown species with `kraken2`](https://github.com/cumbof/MetaSBT/wiki/Unlocking-quantitative-profiling-of-unknown-species-with-kraken2)
-- [Integrating `MetaSBT` in `Galaxy`](https://github.com/cumbof/MetaSBT#integrating-metasbt-in-galaxy)
+- [Integrating `MetaSBT` in `Galaxy`](https://github.com/cumbof/MetaSBT/wiki/Integrating-MetaSBT-in-Galaxy)
