@@ -13,6 +13,7 @@ metasbt index --db-dir ~/myindex \
               --estimate-filter-size \
               --increase-filter-size 5.0 \
               --estimate-kmer-size \
+              --min-kmer-occurrences 2 \
               --superkingdom Bacteria \
               --dereplicate \
               --similarity 100.0 \
@@ -61,6 +62,7 @@ In case you would like to create a database from a specific set of genomes avail
 | `--log`                                   |         |           | Path to the log file |
 | `--max-genomes`                           | `Inf`   |           | Consider species with this number of genomes at most |
 | `--min-genomes`                           | `1`     |           | Consider species with a minimum number of genomes |
+| `--min-kmer-occurrences`                  | `2`     |           | Minimum number of occurrences of kmers to be considered for estimating the bloom filter size and for building the bloom filter files |
 | `--nproc`                                 | `1`     |           | This argument refers to the number of processors used for parallelizing the pipeline when possible |
 | `--parallel`                              | `1`     |           | Maximum number of processors to process each NCBI tax ID in parallel |
 | `--pplacer-threads`                       | `1`     |           | Maximum number of threads for pplacer. This is required to maximise the CheckM performances |
