@@ -4,17 +4,18 @@ It follows a detailed explanation of all the available modules.
 
 ### 1. `index`: building a reference database
 
-The `index` subroutine allows to automatically retrieve genomes from isolate sequencing from the NCBI GenBank and organise them in folders that reflect their taxonomic classification. It finally makes use of `howdesbt` to rapidly index all the genomes at the species level and create a sequence bloom tree for each of the species. Lower taxonomic levels are indexed by building new sequence bloom trees considering only the root nodes of the trees at the upper taxonomic levels.
+The `index` subroutine allows organise a set of reference genomes from isolate sequencing in folders that reflect their taxonomic classification. It makes use of `howdesbt` to rapidly index all the genomes at the species level and create a sequence bloom tree for each of the species. Lower taxonomic levels are indexed by building new sequence bloom trees considering only the root nodes of the trees at the upper taxonomic levels.
 
-The following command will trigger the generation of the database with all the available bacterial genomes from isolate sequencing in NCBI GenBank:
+The following command will trigger the generation of a MetaSBT database with a set of genomes listed in a input table called `genomes.tsv`:
 
 ```bash
 metasbt index --db-dir ~/myindex \
+              --input-list ~/genomes.tsv \
+              --extension fna.gz \
               --estimate-filter-size \
               --increase-filter-size 5.0 \
               --estimate-kmer-size \
               --min-kmer-occurrences 2 \
-              --superkingdom Bacteria \
               --dereplicate \
               --similarity 100.0 \
               --completeness 50.0 \
@@ -24,11 +25,20 @@ metasbt index --db-dir ~/myindex \
               --pplacer-threads 2 \
               --jellyfish-threads 2 \
               --tmp-dir ~/tmp \
+              --log ~/index.log
               --cleanup \
               --verbose
 ```
 
-In case you would like to create a database from a specific set of genomes available on your file system, you may use the `--input-list` instead of the `--superkingdom` option. It should point to a table file with the list of file paths to the input genomes on the first column and an optional second column with the full taxonomic labels of the input genomes in a tab-separated values format.
+Please note that the paths to the input genomes must be listed on the first column of the file specified under `--input-list`, while the second column must contain the genomes full taxonomic label. Fields under the two columns must be separated by a tab like in the example below:
+
+```
+~/genomes/GCA_020560505.1_ASM2056050v1_genomic.fna.gz  k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Mediterraneibacter|s__Ruminococcus_torques
+~/genomes/GCA_020554925.1_ASM2055492v1_genomic.fna.gz  k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Mediterraneibacter|s__Ruminococcus_torques
+~/genomes/GCA_000450545.2_ASM45054v2_genomic.fna.gz    k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Peptostreptococcaceae|g__Clostridioides|s__Clostridioides_difficile
+~/genomes/GCA_000450565.2_ASM45056v2_genomic.fna.gz    k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Peptostreptococcaceae|g__Clostridioides|s__Clostridioides_difficile
+~/genomes/GCA_000014845.1_ASM1484v1_genomic.fna.gz     k__Bacteria|p__Pseudomonadota|c__Gammaproteobacteria|o__Enterobacterales|f__Enterobacteriaceae|g__Escherichia|s__Escherichia_coli
+```
 
 > **Note**:
 > you may want to get rid of the taxonomic organization of genomes by specifying the `--flat-structure` option that will consider all the input genomes together for the generation of a single sequence bloom tree.
@@ -47,13 +57,13 @@ In case you would like to create a database from a specific set of genomes avail
 | `--dereplicate`                           | `False` |           | Dereplicate input genomes |
 | `--estimate-filter-size`                  | `False` |           | Estimate the bloom filter size with ntCard. It automatically overrides the `--filter-size` option |
 | `--estimate-kmer-size`                    | `False` |           | Estimate the optimal kmer size with kitsune. It automatically overrides the `--kmer-len` option |
+| `--extension`                             |         | ⚑         | Specify the input genome files extension. All the input genomes must have the same file extension before running this module. Supported file extension: `fa`, `fa.gz`, `fasta`, `fasta.gz`, `fna`, `fna.gz`
 | `--filter-size`                           |         |           | Bloom filter size |
 | `--flat-structure`                        |         |           | Organize genomes without any taxonomic organization. This will lead to the creation of a single sequence bloom tree |
 | `--help`                                  |         |           | Print the list of arguments and exit |
 | `--increase-filter-size`                  | `0.0`   |           | Increase the estimated filter size by the specified percentage. This is used in conjunction with the `--estimate-filter-size` argument only. It is highly recommended to increase the filter size by a good percentage in case you are planning to update the index with new genomes |
-| `--input-list`                            |         |           | Path to the input table with a list of genome file paths and an optional column with their taxonomic labels. Please note that the input genome files must be gz compressed with fna extension (i.e.: *.fna.gz) |
+| `--input-list`                            |         | ⚑         | Path to the input table with a list of genome file paths and an optional column with their taxonomic labels. Please note that the input genome files must be gz compressed with fna extension (i.e.: *.fna.gz) |
 | `--jellyfish-threads`                     | `1`     |           | Maximum number of threads for Jellyfish. This is required to maximise the kitsune performances |
-| `--kingdom`                               |         |           | Consider genomes whose lineage belongs to a specific kingdom. It is optional and must be provided in conjunction with --superkingdom |
 | `--kmer-len`                              |         |           | This is the length of the kmers used for building bloom filters |
 | `--limit-estimation-number`               |         |           | Limit the number of genomes per group to be considered as input for kitsune and ntCard. It overrides --limit-estimation-percentage in case of a number > 0 |
 | `--limit-estimation-percentage`           | `100.0` |           | Percentage on the total number of genomes per group to be considered as input for kitsune and ntCard |
@@ -67,7 +77,6 @@ In case you would like to create a database from a specific set of genomes avail
 | `--parallel`                              | `1`     |           | Maximum number of processors to process each NCBI tax ID in parallel |
 | `--pplacer-threads`                       | `1`     |           | Maximum number of threads for pplacer. This is required to maximise the CheckM performances |
 | `--similarity`                            | `100.0` |           | Dereplicate genomes if they have a percentage of common kmers greater than or equals to the specified one. This is used exclusively in conjunction with the `--dereplicate` argument |
-| `--superkingdom`                          |         |           | Consider genomes whose lineage belongs to a specific superkingdom if --input-list is not provided |
 | `--tmp-dir`                               |         | ⚑         | Path to the temporary folder |
 | `--verbose`                               | `False` |           | Print results on screen |
 | `--version`                               |         |           | Print current module version and exit |
@@ -147,8 +156,6 @@ metasbt profile --input-file ~/mymag.fna \
 | `--version`              |         |           | Print current module version and exit |
 
 ### 4. `update`: updating the database
-
-> :warning: _This module is still under development. We strongly suggest to avoid mentioning results produced with this specific module in scientific manuscripts until a stable version will be released_
 
 This module can be used to add new reference genomes and metagenome-assembled genomes (MAGs) to the database generated with the `index` module. 
 
