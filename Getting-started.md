@@ -1,26 +1,26 @@
-`MetaSBT` is a Python3 framework built for the analysis and characterization of the microbial dark matter. It is available on the [Python Package Index](https://pypi.org/) as well as Conda on the Bioconda channel and relies on a set of external software dependencies described on the following sections.
+`MetaSBT` is a Python3 framework built for the analysis and characterization of the microbial dark matter. It is available on the [Python Package Index](https://pypi.org/) as well as Conda on the [Bioconda](https://anaconda.org/bioconda/metasbt) channel and relies on a set of external software dependencies lister in the following sections.
 
 ### Installing `MetaSBT`
 
-The pipeline is available as a Python3 package that can be install with the following command:
+The pipeline is available for Linux users as a Python 3.8 package that can be install with the following command:
 
 ```bash
 pip install metasbt
 ```
 
-It is also available as a `conda` package:
+`MetaSBT` is also available as a `conda` package:
 
 ```bash
+# Make sure you add bioconda to the list of conda channels first
+conda config --add channels bioconda
+conda config --add channels conda-forge
+conda config --set channel_priority strict
+
+# Finally, install MetaSBT
 conda install -c bioconda metasbt
 ```
 
-You may need to add the `bioconda` channel first by running:
-
-```bash
-conda config --add channels bioconda
-```
-
-The `MetaSBT` pipeline is also available by simply cloning this repository and installing the software with the following commands:
+`MetaSBT` can be also installed by simply cloning its repository and running the following commands:
 
 ```bash
 # Clone the MetaSBT repository
@@ -34,58 +34,31 @@ cd MetaSBT
 make install
 ```
 
-Once everything is installed, `MetaSBT` will be available on your environment. You can check whether it has been correctly installed by typing the following command in your terminal:
+Congratulations, `MetaSBT` is now installed in your environment!
 
-```bash
-metasbt --version
-```
+> [!WARNING]
+> Installing `MetaSBT` via `pip` or by cloning its repository is highly discouraged since all the external software dependencies must be installed manually. If you are somehow forced to use these methods, have a look at the list of external software dependencies below and install all of them. Otherwise, please install `MetaSBT` via `conda` as explained above.
 
-You can check whether all the dependencies listed above are available on your system by running the following command:
-
-```bash
-metasbt --resolve-dependencies
-```
-
-You can also access the complete list of available arguments by specifying the `--help` option:
-
-```bash
-metasbt --help
-```
-
-> **Note**:
-> the same option is also available for all the `MetaSBT` modules (e.g.: `metasbt profile --help` will print the list of arguments available for the `profile` module).
-
-The list of available modules is available by typing:
-
-```bash
-metasbt --modules
-```
+> [!TIP]
+> You can check whether `MetaSBT` has been correctly installed by typing the following command in your terminal:
+>
+> ```bash
+> metasbt --version
+> ```
 
 ### Dependencies
 
-Please note that cloning this repository requires [Git](https://git-scm.com/) to be installed on your system.
+`MetaSBT` requires a the following dependencies:
 
-In this last case, remember to check that the following external software dependencies are installed and available on your system:
-
-- [checkm](https://github.com/Ecogenomics/CheckM) (version >=1.2.0)
-- [howdesbt](https://github.com/medvedevgroup/HowDeSBT) (version >=2.00.13)
+- [busco](https://gitlab.com/ezlab/busco) (version >=5.8.3)
+- [checkm2](https://github.com/chklovski/CheckM2) (version >=1.1.0)
+- [checkv](https://bitbucket.org/berkeleylab/checkv) (version >=1.0.3)
+- [howdesbt](https://github.com/medvedevgroup/HowDeSBT) (version >=2.00.15)
 - [kitsune](https://github.com/natapol/kitsune) (version >=1.3.3)
 - [ncbitax2lin](https://github.com/zyxue/ncbitax2lin) (version >=2.3.2)
 - [ntcard](https://github.com/bcgsc/ntCard) (version >=1.2.2)
-- [pip](https://pip.pypa.io/) (version >=21.2.4)
-- [python](http://www.python.org/) (version >=3.7)
-- [wget](https://www.gnu.org/software/wget/) (version >=1.21.3)
 
-> **Note**:
-> `MetaSBT` makes use of some advanced `howdesbt` sub-commands that are not available by default when installing HowDeSBT. They must be enabled by compiling the software with the alternative version of the [Makefile](https://github.com/medvedevgroup/HowDeSBT/blob/master/Makefile_full) available in the root folder of the HowDeSBT repository on GitHub.
-
-For what concerns CheckM, we strongly suggest to install it through `pip` or `conda`, but it will require in any case a couple of extra steps to correctly link the software to its database. This must be necessarily executed manually as reported on the official [CheckM Wiki](https://github.com/Ecogenomics/CheckM/wiki/Installation).
-
-First, you need to download the last available database from the following repository [https://data.ace.uq.edu.au/public/CheckM_databases/](https://data.ace.uq.edu.au/public/CheckM_databases/), decompress it on a dedicated location, and finally inform CheckM about where its database is located by typing:
-
-```bash
-checkm data setRoot <checkm_data_dir>
-```
-
-> **Note**:
-> `MetaSBT` is available for Linux and macOS only.
+> [!WARNING]
+> `MetaSBT` makes use of some advanced `howdesbt` sub-commands that are not available by default when installing HowDeSBT. In order to access advanced commands, HowDeSBT must be install by compiling the software with the alternative version of its [Makefile](https://github.com/medvedevgroup/HowDeSBT/blob/master/Makefile_full).
+>
+> For what concerns BUSCO, CheckM2, and CheckV, please remember to install and configure their databases before running `MetaSBT`. Take a look at their wiki for further instructions.
