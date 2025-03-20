@@ -14,7 +14,4 @@
   - [`unpack`: install a database](https://github.com/cumbof/MetaSBT/wiki/Available-features#9-unpack-install-a-database)
   - [`update`: update a database with new genomes](https://github.com/cumbof/MetaSBT/wiki/Available-features#10-update-a-database-with-new-genomes)
 - [Retrieving genomes from NCBI GenBank](https://github.com/cumbof/MetaSBT/wiki/Retrieving-genomes-from-NCBI-GenBank)
-- [Distributing `MetaSBT` databases](https://github.com/cumbof/MetaSBT/wiki/Distributing-MetaSBT-databases)
-- [Installing `MetaSBT` databases](https://github.com/cumbof/MetaSBT/wiki/Installing-MetaSBT-databases)
-- [Unlocking quantitative profiling of unknown species with `kraken2`](https://github.com/cumbof/MetaSBT/wiki/Unlocking-quantitative-profiling-of-unknown-species-with-kraken2)
 - [Integrating `MetaSBT` in `Galaxy`](https://github.com/cumbof/MetaSBT/wiki/Integrating-MetaSBT-in-Galaxy)
