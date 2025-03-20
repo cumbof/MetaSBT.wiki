@@ -29,7 +29,7 @@ optional arguments:
 
 It follows a description of each of the available subroutines.
 
-### 1. `db`: list and retrieve MetaSBT databases
+### 1. `db`: list and retrieve public databases
 
 The `db` subroutine is used to query the [MetaSBT-DBs](https://github.com/cumbof/MetaSBT-DBs) repository and list all the public available MetaSBT databases:
 
