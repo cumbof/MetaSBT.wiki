@@ -125,7 +125,7 @@ In this case, the `genomes.txt` file must contain the paths to all the genome FA
 ### 4. `pack`: pack a database into a compressed tarball
 
 
-### 5. `profile`: characterizing genomes and metagenome-assembled genomes
+### 5. `profile`: characterize genomes and metagenome-assembled genomes
 
 The `profile` module allows to characterize an input genome according to the closest lineage in the database. It allows to process only one genome in input at a time:
 
@@ -153,7 +153,7 @@ $ metasbt profile --workdir ~/MetaSBT-DBs \
 
 ### 9. `unpack`: install a database
 
-### 10. `update`: updating a database with new genomes
+### 10. `update`: update a database with new genomes
 
 This module can be used to add new metagenome-assembled genomes (MAGs) to a database.
 
