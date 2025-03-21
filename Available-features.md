@@ -61,13 +61,13 @@ The following command will trigger the generation of a MetaSBT database with a p
 
 ```bash
 $ metasbt index --workdir ~/MetaSBT-DBs \
-              --database Viruses \
-              --references ~/genomes.tsv \
-              --dereplicate-threshold 0.01 \
-              --increase-filter-size 50.0 \
-              --completeness 50.0 \
-              --contamination 5.0 \
-              --nproc 32
+                --database Viruses \
+                --references ~/genomes.tsv \
+                --dereplicate-threshold 0.01 \
+                --increase-filter-size 50.0 \
+                --completeness 50.0 \
+                --contamination 5.0 \
+                --nproc 32
 ```
 
 Here, we process a set of reference genomes listed in `genomes.tsv` by first removing duplicates using a dereplication threshold of 0.01 on their ANI distance, and removing low quality genomes based on the thresholds of completeness and contamination of 50% and 5% respectively.
@@ -75,11 +75,11 @@ Here, we process a set of reference genomes listed in `genomes.tsv` by first rem
 Please note that the `genomes.tsv` is a two-columns tab-separate-values file the paths to the genome files in FASTA format under the first column, and their assigned full taxonomic labels under the second column like in the example below:
 
 ```
-~/genomes/GCA_020560505.1_ASM2056050v1_genomic.fna.gz  k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Mediterraneibacter|s__Ruminococcus_torques
-~/genomes/GCA_020554925.1_ASM2055492v1_genomic.fna.gz  k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Mediterraneibacter|s__Ruminococcus_torques
-~/genomes/GCA_000450545.2_ASM45054v2_genomic.fna.gz    k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Peptostreptococcaceae|g__Clostridioides|s__Clostridioides_difficile
-~/genomes/GCA_000450565.2_ASM45056v2_genomic.fna.gz    k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Peptostreptococcaceae|g__Clostridioides|s__Clostridioides_difficile
-~/genomes/GCA_000014845.1_ASM1484v1_genomic.fna.gz     k__Bacteria|p__Pseudomonadota|c__Gammaproteobacteria|o__Enterobacterales|f__Enterobacteriaceae|g__Escherichia|s__Escherichia_coli
+~/genomes/GCA_020560505.1_ASM2056050v1_genomic.fna  k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Mediterraneibacter|s__Ruminococcus_torques
+~/genomes/GCA_020554925.1_ASM2055492v1_genomic.fna  k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Lachnospiraceae|g__Mediterraneibacter|s__Ruminococcus_torques
+~/genomes/GCA_000450545.2_ASM45054v2_genomic.fna    k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Peptostreptococcaceae|g__Clostridioides|s__Clostridioides_difficile
+~/genomes/GCA_000450565.2_ASM45056v2_genomic.fna    k__Bacteria|p__Bacillota|c__Clostridia|o__Eubacteriales|f__Peptostreptococcaceae|g__Clostridioides|s__Clostridioides_difficile
+~/genomes/GCA_000014845.1_ASM1484v1_genomic.fna     k__Bacteria|p__Pseudomonadota|c__Gammaproteobacteria|o__Enterobacterales|f__Enterobacteriaceae|g__Escherichia|s__Escherichia_coli
 ```
 
 #### Available options
@@ -124,10 +124,23 @@ In this case, the `genomes.txt` file must contain the paths to all the genome FA
 
 ### 4. `pack`: pack a database into a compressed tarball
 
+This command is intended to pack a database into a compressed tarball, ready to be stored securely and shared with collaborators, also reporting the SHA-256 hash on the resulting tar.gz file for sanity check purposes:
+
+```text
+$ metasbt pack --workdir ~/MetaSBT-DBs \
+               --database Viruses
+```
+
+#### Available options
+
+| Option         | Default                | Mandatory | Description  |
+|:---------------|:-----------------------|:---------:|:-------------|
+| `--database`   |                        | ⚑         | The database name |
+| `--workdir`    |                        | ⚑         | Path to the working directory |
 
 ### 5. `profile`: characterize genomes and metagenome-assembled genomes
 
-The `profile` module allows to characterize an input genome according to the closest lineage in the database. It allows to process only one genome in input at a time:
+The `profile` subroutine allows to characterize an input genome according to the closest lineage in the database. It allows to process only one genome in input at a time:
 
 ```bash
 $ metasbt profile --workdir ~/MetaSBT-DBs \
@@ -146,6 +159,24 @@ $ metasbt profile --workdir ~/MetaSBT-DBs \
 | `--workdir`    |                        | ⚑         | Path to the working directory |
 
 ### 6. `sketch`: sketch genomes into bloom filters
+
+This is used to sketch a set of genomes into bloom filters. You may not need to run this command since `index` and `update` also take care of sketching genomes. The resulting bloom filters are stored into the `sketches` folder under the database directory:
+
+```text
+$ metasbt sketch --workdir ~/MetaSBT-DBs \
+                 --database Viruses \
+                 --genome ~/genomes/GCA_020560505.1_ASM2056050v1_genomic.fna \
+                 --nproc 32
+```
+
+#### Available options
+
+| Option         | Default                | Mandatory | Description  |
+|:---------------|:-----------------------|:---------:|:-------------|
+| `--database`   |                        | ⚑         | The database name |
+| `--genome`     |                        |           | Path to the input genome. Required if `--genomes` is not provided |
+| `--genomes`    |                        |           | Path to the file with a list of paths to the input genomes. Required if `--genome` is not provided |
+| `--workdir`    |                        | ⚑         | Path to the working directory |
 
 ### 7. `summarize`: summarize the content of a database
 
