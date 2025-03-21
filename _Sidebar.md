@@ -14,4 +14,3 @@
   - [`unpack`: install a database](https://github.com/cumbof/MetaSBT/wiki/Available-features#9-unpack-install-a-database)
   - [`update`: update a database with new genomes](https://github.com/cumbof/MetaSBT/wiki/Available-features#10-update-a-database-with-new-genomes)
 - [Retrieving genomes from NCBI GenBank](https://github.com/cumbof/MetaSBT/wiki/Retrieving-genomes-from-NCBI-GenBank)
-- [Integrating `MetaSBT` in `Galaxy`](https://github.com/cumbof/MetaSBT/wiki/Integrating-MetaSBT-in-Galaxy)
