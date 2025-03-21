@@ -114,6 +114,8 @@ $ metasbt kraken --workdir ~/MetaSBT-DBs \
 
 In this case, the `genomes.txt` file must contain the paths to the FASTA files all all the genomes in the MetaSBT database, while `names.dmp` and `nodes.dmp` are contain information about the taxonomic levels and their relationships as defined by the NIH and they are both part of the tarball available at [https:// ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz](https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz).
 
+#### Available options
+
 | Option         | Default                | Mandatory | Description  |
 |:---------------|:-----------------------|:---------:|:-------------|
 | `--database`   |                        | ⚑         | The database name |
@@ -188,6 +190,13 @@ The `summarize` utility extract a few numbers from a specified database. In part
 $ metasbt summarize --workdir ~/MetaSBT-DBs \
                     --database Viruses
 ```
+
+#### Available options
+
+| Option         | Default                | Mandatory | Description  |
+|:---------------|:-----------------------|:---------:|:-------------|
+| `--database`   |                        | ⚑         | The database name |
+| `--workdir`    |                        | ⚑         | Path to the working directory |
 
 ### 8. `test`: run unit tests
 
