@@ -51,7 +51,7 @@ $ metasbt db --download Viruses --folder ~/MetaSBT-DBs
 | `--download` |                         |           | The database name |
 | `--folder`   | Current directory       |           | Store the selected database under this folder |
 | `--list`     | `False`                 |           | List official public MetaSBT databases |
-| `--version`  | Let most recent version |           | The database version |
+| `--version`  | The most recent version |           | The database version |
 
 ### 2. `index`: create a baseline with reference genomes
 
