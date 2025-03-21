@@ -206,12 +206,22 @@ This is used to test the MetaSBT features.
 > This is not a functional subroutine and it is intended to be used by code maintainers only.
 
 ```text
-$ metasbt test all
+$ metasbt test --feature all \
+               --references ~/genomes/references.tsv \
+               --mags ~/genomes/mags.txt
 ```
 
-The command reported above runs a series of unit tests on all the MetaSBT features listed in this page (note the use of the `all` parameter).
+The command reported above runs a series of unit tests on all the MetaSBT features listed in this page (note the use of the `all` parameter). A set of reference genomes and metagenome-assembled genomes must always be provided.
 
 This can be used to also run specific tests by replacing `all` with the name of a subroutine (e.g., `db`, `index`, `kraken`, `pack`, `profile`, etc.)
+
+#### Available options
+
+| Option         | Default                | Mandatory | Description  |
+|:---------------|:-----------------------|:---------:|:-------------|
+| `--feature`    | `all`                  |           | The feature name |
+| `--references` |                        | ⚑         | Path to the file with the list of paths to the reference genomes and their taxonomies |
+| `--mags`       |                        | ⚑         | Path to the file with the list of paths to the metagenome-assembled genomes |
 
 ### 9. `unpack`: install a database
 
