@@ -55,6 +55,7 @@ Congratulations, `MetaSBT` is now installed in your environment!
 - [checkv](https://bitbucket.org/berkeleylab/checkv) (version >=1.0.3)
 - [howdesbt](https://github.com/medvedevgroup/HowDeSBT) (version >=2.00.15)
 - [kitsune](https://github.com/natapol/kitsune) (version >=1.3.3)
+- [kraken2](https://github.com/DerrickWood/kraken2) (version >=2.14)
 - [ncbitax2lin](https://github.com/zyxue/ncbitax2lin) (version >=2.3.2)
 - [ntcard](https://github.com/bcgsc/ntCard) (version >=1.2.2)
 
