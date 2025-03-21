@@ -91,7 +91,7 @@ Please note that the `genomes.tsv` is a two-columns tab-separate-values file the
 | `--database`                              |                        | ⚑         | The database name |
 | `--dereplicate`                           | `0.0`                  |           | Dereplicate genomes based on their ANI distance according to the specified threshold. The dereplication process is triggered in case of a threshold >0.0 |
 | `--filter-size`                           |                        |           | This is the size of the bloom filters. It automatically estimates a proper bloom filter size if not provided |
-| `--increase-filter-size` |                | `50.0`                 |           | Increase the estimated filter size by the specified percentage. It is highly recommended to increase the filter size by a good percentage in case you are planning to update the index with new genomes
+| `--increase-filter-size`                  | `50.0`                 |           | Increase the estimated filter size by the specified percentage. It is highly recommended to increase the filter size by a good percentage in case you are planning to update the index with new genomes
 | `--kmer-size`                             |                        |           | The kmer size. It automatically estimates a proper kmer size if not provided |
 | `--limit-kmer-size`                       | `32`                   |           | Limit the estimation of the optimal kmer size with Kitsune to this size at most |
 | `--min-kmer-occurrences`                  | `2`                    |           | Minimum number of occurrences of kmers to be considered for estimating the bloom filter size and for building the bloom filter files |
@@ -112,7 +112,7 @@ $ metasbt kraken --workdir ~/MetaSBT-DBs \
                  --ncbi-nodes ~/nodes.dmp
 ```
 
-In this case, the `genomes.txt` file must contain the paths to all the genome FASTA files that we processed with MetaSBT so far, while `names.dmp` and `nodes.dmp` are contain information about the taxonomic levels and their relationships as defined by the NIH and they are both part of the tarball available at [https:// ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz](https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz).
+In this case, the `genomes.txt` file must contain the paths to the FASTA files all all the genomes in the MetaSBT database, while `names.dmp` and `nodes.dmp` are contain information about the taxonomic levels and their relationships as defined by the NIH and they are both part of the tarball available at [https:// ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz](https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz).
 
 | Option         | Default                | Mandatory | Description  |
 |:---------------|:-----------------------|:---------:|:-------------|
@@ -149,6 +149,8 @@ $ metasbt profile --workdir ~/MetaSBT-DBs \
                 --nproc 32
 ```
 
+The actual profiles are stored in the `profiles` folder under the `tmp` directory of the selected database as tab-separated-values files reporting the closest clusters in the database under all the seven taxonomic levels, alongside their ANI distance.
+
 #### Available options
 
 | Option         | Default                | Mandatory | Description  |
@@ -180,13 +182,47 @@ $ metasbt sketch --workdir ~/MetaSBT-DBs \
 
 ### 7. `summarize`: summarize the content of a database
 
+The `summarize` utility extract a few numbers from a specified database. In particular, it reports the total number of cluster at all the seven taxonomic levels specifying how many known and unknown clusters have been defined so far, in addition to the total number of reference genomes and metagenome-assembled genomes, and the density of the database root node used to establish whether its bloom filter is saturated, and thus no more genomes can be added to the database.
+
+```text
+$ metasbt summarize --workdir ~/MetaSBT-DBs \
+                    --database Viruses
+```
+
 ### 8. `test`: run unit tests
+
+This is used to test the MetaSBT features.
+
+> [!NOTE]
+> This is not a functional subroutine and it is intended to be used by code maintainers only.
+
+```text
+$ metasbt test all
+```
+
+The command reported above runs a series of unit tests on all the MetaSBT features listed in this page (note the use of the `all` parameter).
+
+This can be used to also run specific tests by replacing `all` with the name of a subroutine (e.g., `db`, `index`, `kraken`, `pack`, `profile`, etc.)
 
 ### 9. `unpack`: install a database
 
+This is used to extract a database as a compressed tarball under a specific location:
+
+```text
+$ metasbt unpack --workdir ~/MetaSBT-DBs \
+                 --tarball ~/Viruses-20250115.tar.gz
+```
+
+#### Available options
+
+| Option         | Default                | Mandatory | Description  |
+|:---------------|:-----------------------|:---------:|:-------------|
+| `--tarball`    |                        | ⚑         | The database compressed tarball |
+| `--workdir`    |                        | ⚑         | Path to the working directory |
+
 ### 10. `update`: update a database with new genomes
 
-This module can be used to add new metagenome-assembled genomes (MAGs) to a database.
+This subroutine can be used to add new metagenome-assembled genomes (MAGs) to a database.
 
 In case of new MAGs, it first profile them by comparing the input genomes with those already present in the database. An input genome is assigned to the closest genome cluster in the database if it falls within the closest cluster boundaries. It could happen that an input genome is kept unassigned because too far from everything in the database. In this case, all the unassigned genomes are clustered together leading to the definition of new clusters at all the seven taxonomic levels:
 
@@ -196,5 +232,14 @@ $ metasbt update
 
 #### Available options
 
-| Option                   | Default | Mandatory | Description  |
-|:-------------------------|:--------|:---------:|:-------------|
+| Option            | Default                | Mandatory | Description  |
+|:------------------|:-----------------------|:---------:|:-------------|
+| `--completeness`  | `0.0`                  |           | Percentage threshold on genomes completeness |
+| `--contamination` | `100.0`                |           | Percentage threshold on genomes contamination |
+| `--database`      |                        | ⚑         | The database name |
+| `--dereplicate`   | `0.0`                  |           | Dereplicate genomes based on their ANI distance according to the specified threshold. The dereplication process is triggered in case of a threshold >0.0 |
+| `--genome`        |                        |           | Path to the input genome. Required if `--genomes` is not provided |
+| `--genomes`       |                        |           | Path to the file with a list of paths to the input genomes. Required if `--genome` is not provided |
+| `--nproc`         | All the available CPUs |           | Process the input genomes in parallel |
+| `--pack`          | `False`                |           | Pack the database into a compressed tarball |
+| `--workdir`       |                        | ⚑         | Path to the working directory |
