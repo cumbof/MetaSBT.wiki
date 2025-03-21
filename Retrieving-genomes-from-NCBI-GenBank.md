@@ -18,7 +18,6 @@ Please note that this utility is also available within the MetaSBT installation.
 
 | Option                                    | Default | Mandatory | Description  |
 |:------------------------------------------|:--------|:---------:|:-------------|
-| `--db-dir`                                |         |           | Path to the root folder of a MetaSBT database. It will avoid considering genomes that are already present in the database |
 | `--download`                              | `False` |           | Download genome files. It just reports the list of genomes and their taxonomic labels as they appear in NCBI if not specified |
 | `--help`                                  |         |           | Print the list of arguments and exit |
 | `--kingdom`                               |         |           | Consider genomes whose lineage belongs to a specific kingdom. It is optional and must be used in conjunction with `--superkingdom` (e.g., `--superkingdom Eukaryota --kingdom Fungi`) |
