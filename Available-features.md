@@ -206,8 +206,7 @@ This is used to test the MetaSBT features.
 > This is not a functional subroutine and it is intended to be used by code maintainers only.
 
 ```text
-$ metasbt test --feature all \
-               --references ~/genomes/references.tsv \
+$ metasbt test --references ~/genomes/references.tsv \
                --mags ~/genomes/mags.txt
 ```
 
