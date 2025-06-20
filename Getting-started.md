@@ -51,15 +51,15 @@ Congratulations, `MetaSBT` is now installed in your environment!
 `MetaSBT` requires a the following dependencies:
 
 - [busco](https://gitlab.com/ezlab/busco) (version >=5.8.3)
-- [checkm2](https://github.com/chklovski/CheckM2) (version >=1.1.0)
+- [checkm](https://github.com/Ecogenomics/CheckM) (version >=1.2.4)
 - [checkv](https://bitbucket.org/berkeleylab/checkv) (version >=1.0.3)
 - [howdesbt](https://github.com/medvedevgroup/HowDeSBT) (version >=2.00.15)
-- [kitsune](https://github.com/natapol/kitsune) (version >=1.3.3)
-- [kraken2](https://github.com/DerrickWood/kraken2) (version >=2.14)
-- [ncbitax2lin](https://github.com/zyxue/ncbitax2lin) (version >=2.3.2)
+- [kitsune](https://github.com/natapol/kitsune) (version >=1.3.5)
+- [kraken2](https://github.com/DerrickWood/kraken2) (version >=2.1.3)
+- [ncbitax2lin](https://github.com/zyxue/ncbitax2lin) (version >=2.4.1)
 - [ntcard](https://github.com/bcgsc/ntCard) (version >=1.2.2)
 
 > [!WARNING]
-> `MetaSBT` makes use of some advanced `howdesbt` sub-commands that are not available by default when installing HowDeSBT. In order to access advanced commands, HowDeSBT must be install by compiling the software with the alternative version of its [Makefile](https://github.com/medvedevgroup/HowDeSBT/blob/master/Makefile_full).
+> `MetaSBT` makes use of some advanced `howdesbt` sub-commands that are not available by default when installing HowDeSBT. In order to access advanced commands, HowDeSBT must be install by compiling the software with the alternative version of its [Makefile](https://github.com/medvedevgroup/HowDeSBT/blob/master/Makefile_full). Note that the required sub-commands are available by default if you install `MetaSBT` via `conda`.
 >
 > For what concerns BUSCO, CheckM2, and CheckV, please remember to install and configure their databases before running `MetaSBT`. Take a look at their wiki for further instructions.
