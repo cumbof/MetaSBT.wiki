@@ -228,6 +228,7 @@ This is used to extract a database as a compressed tarball under a specific loca
 
 ```text
 $ metasbt unpack --workdir ~/MetaSBT-DBs \
+                 --database Viruses \
                  --tarball ~/Viruses-20250115.tar.gz
 ```
 
@@ -235,6 +236,7 @@ $ metasbt unpack --workdir ~/MetaSBT-DBs \
 
 | Option         | Default                | Mandatory | Description  |
 |:---------------|:-----------------------|:---------:|:-------------|
+| `--database`   |                        |           | Rename the extracted database with whatever name is specified under this argument |
 | `--tarball`    |                        | ⚑         | The database compressed tarball |
 | `--workdir`    |                        | ⚑         | Path to the working directory |
 
