@@ -12,5 +12,5 @@
   - [`summarize`: summarize the content of a database](https://github.com/cumbof/MetaSBT/wiki/Available-features#7-summarize-summarize-the-content-of-a-database)
   - [`test`: run unit tests](https://github.com/cumbof/MetaSBT/wiki/Available-features#8-test-run-unit-tests)
   - [`unpack`: install a database](https://github.com/cumbof/MetaSBT/wiki/Available-features#9-unpack-install-a-database)
-  - [`update`: update a database with new genomes](https://github.com/cumbof/MetaSBT/wiki/Available-features#10-update-a-database-with-new-genomes)
+  - [`update`: update a database with new genomes](https://github.com/cumbof/MetaSBT/wiki/Available-features#10-update-update-a-database-with-new-genomes)
 - [Retrieving genomes from NCBI GenBank](https://github.com/cumbof/MetaSBT/wiki/Retrieving-genomes-from-NCBI-GenBank)
