@@ -252,14 +252,16 @@ $ metasbt update
 
 #### Available options
 
-| Option            | Default                | Mandatory | Description  |
-|:------------------|:-----------------------|:---------:|:-------------|
-| `--completeness`  | `0.0`                  |           | Percentage threshold on genomes completeness |
-| `--contamination` | `100.0`                |           | Percentage threshold on genomes contamination |
-| `--database`      |                        | ⚑         | The database name |
-| `--dereplicate`   | `0.0`                  |           | Dereplicate genomes based on their ANI distance according to the specified threshold. The dereplication process is triggered in case of a threshold >0.0 |
-| `--genome`        |                        |           | Path to the input genome. Required if `--genomes` is not provided |
-| `--genomes`       |                        |           | Path to the file with a list of paths to the input genomes. Required if `--genome` is not provided |
-| `--nproc`         | All the available CPUs |           | Process the input genomes in parallel |
-| `--pack`          | `False`                |           | Pack the database into a compressed tarball |
-| `--workdir`       |                        | ⚑         | Path to the working directory |
+| Option                | Default                | Mandatory | Description  |
+|:----------------------|:-----------------------|:---------:|:-------------|
+| `--completeness`      | `0.0`                  |           | Percentage threshold on genomes completeness |
+| `--contamination`     | `100.0`                |           | Percentage threshold on genomes contamination |
+| `--database`          |                        | ⚑         | The database name |
+| `--dereplicate`       | `0.0`                  |           | Dereplicate genomes based on their ANI distance according to the specified threshold. The dereplication process is triggered in case of a threshold >0.0 |
+| `--genome`            |                        |           | Path to the input genome. Required if `--genomes` is not provided |
+| `--genomes`           |                        |           | Path to the file with a list of paths to the input genomes. Required if `--genome` is not provided |
+| `--nproc`             | All the available CPUs |           | Process the input genomes in parallel |
+| `--pack`              | `False`                |           | Pack the database into a compressed tarball |
+| `--pruning-threshold` | `0.0`                  |           | Threshold for pruning the Sequence Bloom Tree while profiling input genomes |
+| `--uncertainty`       | `20.0`                 |           | Uncertainty percentage for considering multiple best hits while profiling input genomes |
+| `--workdir`           |                        | ⚑         | Path to the working directory |
