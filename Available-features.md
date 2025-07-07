@@ -63,7 +63,7 @@ The following command will trigger the generation of a MetaSBT database with a p
 $ metasbt index --workdir ~/MetaSBT-DBs \
                 --database Viruses \
                 --references ~/genomes.tsv \
-                --dereplicate-threshold 0.01 \
+                --dereplicate 0.01 \
                 --increase-filter-size 50.0 \
                 --completeness 50.0 \
                 --contamination 5.0 \
@@ -247,7 +247,13 @@ This subroutine can be used to add new metagenome-assembled genomes (MAGs) to a 
 In case of new MAGs, it first profile them by comparing the input genomes with those already present in the database. An input genome is assigned to the closest genome cluster in the database if it falls within the closest cluster boundaries. It could happen that an input genome is kept unassigned because too far from everything in the database. In this case, all the unassigned genomes are clustered together leading to the definition of new clusters at all the seven taxonomic levels:
 
 ```text
-$ metasbt update
+$ metasbt update --workdir ~/MetaSBT-DBs \
+                 --database Viruses \
+                 --genomes ~/genomes.txt \
+                 --dereplicate 0.01 \
+                 --completeness 50.0 \
+                 --contamination 5.0 \
+                 --nproc 32
 ```
 
 #### Available options
